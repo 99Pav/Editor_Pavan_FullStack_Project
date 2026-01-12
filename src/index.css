@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LegalBridge-Inspired Document Editor Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    /* LegalBridge Purple Theme */
+    --primary: 270 91% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 30% 96%;
+    --secondary-foreground: 270 50% 30%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 270 91% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 270 91% 56%;
+
+    --radius: 0.5rem;
+
+    /* Document Editor Specific */
+    --page-bg: 0 0% 100%;
+    --page-shadow: 240 10% 70%;
+    --toolbar-bg: 0 0% 100%;
+    --toolbar-border: 240 6% 90%;
+    --editor-bg: 240 5% 96%;
+    --header-bg: 270 91% 56%;
+    --header-foreground: 0 0% 100%;
+    --page-margin: 96px;
+    --page-width: 816px;
+    --page-height: 1056px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 270 91% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 30% 96%;
+    --sidebar-accent-foreground: 270 50% 30%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 270 91% 56%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 213 27% 84%;
+
+    --page-bg: 222 47% 18%;
+    --page-shadow: 222 47% 8%;
+    --toolbar-bg: 222 47% 15%;
+    --toolbar-border: 217 33% 17%;
+    --editor-bg: 222 47% 11%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+/* Tiptap Editor Styles */
+@layer components {
+  .tiptap-editor {
+    @apply outline-none min-h-full;
+  }
+
+  .tiptap-editor p {
+    @apply my-0 leading-relaxed;
+    line-height: 1.5;
+    margin-bottom: 0.5em;
+  }
+
+  .tiptap-editor h1 {
+    @apply text-3xl font-bold mt-6 mb-4;
+    line-height: 1.3;
+  }
+
+  .tiptap-editor h2 {
+    @apply text-2xl font-bold mt-5 mb-3;
+    line-height: 1.35;
+  }
+
+  .tiptap-editor h3 {
+    @apply text-xl font-semibold mt-4 mb-2;
+    line-height: 1.4;
+  }
+
+  .tiptap-editor ul,
+  .tiptap-editor ol {
+    @apply pl-6 my-2;
+  }
+
+  .tiptap-editor ul {
+    @apply list-disc;
+  }
+
+  .tiptap-editor ol {
+    @apply list-decimal;
+  }
+
+  .tiptap-editor li {
+    @apply my-1;
+  }
+
+  .tiptap-editor blockquote {
+    @apply border-l-4 border-primary/30 pl-4 italic my-4 text-muted-foreground;
+  }
+
+  .tiptap-editor code {
+    @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .tiptap-editor pre {
+    @apply bg-muted p-4 rounded-lg my-4 overflow-x-auto;
+  }
+
+  .tiptap-editor pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .tiptap-editor a {
+    @apply text-primary underline;
+  }
+
+  .tiptap-editor hr {
+    @apply my-6 border-border;
+  }
+
+  .tiptap-editor p.is-editor-empty:first-child::before {
+    @apply text-muted-foreground pointer-events-none float-left h-0;
+    content: attr(data-placeholder);
+  }
+
+  /* Page styles */
+  .document-page {
+    @apply bg-card relative;
+    width: var(--page-width);
+    min-height: var(--page-height);
+    padding: var(--page-margin);
+    box-shadow: 0 1px 3px hsl(var(--page-shadow) / 0.1), 
+                0 4px 6px hsl(var(--page-shadow) / 0.1),
+                0 10px 20px hsl(var(--page-shadow) / 0.15);
+  }
+
+  .page-number {
+    @apply absolute bottom-8 left-1/2 -translate-x-1/2 text-sm text-muted-foreground;
+  }
+
+  /* Toolbar button styles */
+  .toolbar-button {
+    @apply p-2 rounded-md transition-colors duration-150;
+  }
+
+  .toolbar-button:hover {
+    @apply bg-muted;
+  }
+
+  .toolbar-button.is-active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .toolbar-button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .toolbar-divider {
+    @apply w-px h-6 bg-border mx-1;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .document-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+  }
+
+  .document-page:last-child {
+    page-break-after: avoid;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0;
+}

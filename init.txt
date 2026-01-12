@@ -1,0 +1,76 @@
+GUIDE TO GLAMOUR – PROJECT INIT STEPS
+===================================
+
+STEP 1: Open the project in VS Code
+----------------------------------
+Open this folder in VS Code:
+guide-to-glamour-main
+
+Make sure this folder contains:
+- package.json
+- src
+- index.html
+
+If you see another folder named "guide-to-glamour-main" inside,
+open THAT inner folder instead.
+
+
+STEP 2: Open VS Code Terminal
+-----------------------------
+Shortcut: Ctrl + ` (backtick)
+or
+Menu → Terminal → New Terminal
+
+
+STEP 3: Go to correct folder (IMPORTANT)
+----------------------------------------
+If package.json is inside another folder, run:
+
+cd guide-to-glamour-main
+
+
+STEP 4: Check Node.js
+---------------------
+Run:
+node -v
+npm -v
+
+If not installed, download from:
+https://nodejs.org
+
+
+STEP 5: Install dependencies
+----------------------------
+Run:
+npm install
+
+
+STEP 6: Run the project
+-----------------------
+Run:
+npm run dev
+
+If this fails, run:
+npm run
+
+and check available scripts.
+
+
+STEP 7: Open in browser
+-----------------------
+http://localhost:5173
+
+
+STEP 8: Stop server
+-------------------
+Press:
+Ctrl + C
+
+
+COMMON FIX (if error occurs)
+----------------------------
+Delete node_modules and reinstall:
+
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
